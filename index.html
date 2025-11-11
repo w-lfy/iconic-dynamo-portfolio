@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iconic Dynamo Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Desktop portfolio">
+    <div id="desktop-wallpaper" class="wallpaper"></div>
+
+    <!-- Controls dock -->
+    <div id="dock">
+      <button id="reset-layout" title="Reset icon & windows">Reset layout</button>
+      <button id="clear-windows" title="Close all open windows">Close windows</button>
+      <span class="hint">Double-click an icon to open a project. Drag to move icons. Touch + pointer supported.</span>
+    </div>
+  </div>
+
+  <!-- Template (cloned by JS) -->
+  <template id="window-template">
+    <div class="window" role="dialog" aria-modal="false">
+      <div class="titlebar" tabindex="0">
+        <div class="title"></div>
+        <div class="win-controls">
+          <button class="win-btn minimize" title="Minimize">—</button>
+          <button class="win-btn maximize" title="Maximize">▢</button>
+          <button class="win-btn close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="content"></div>
+      <div class="resize-handle" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

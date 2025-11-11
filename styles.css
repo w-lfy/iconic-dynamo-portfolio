@@ -1,0 +1,165 @@
+:root{
+  --bg:#0f1720;
+  --accent:#1f2937;
+  --win-bg: #ffffff;
+  --text:#e6eef6;
+  --icon-size:84px;
+  --titlebar-height:36px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+html,body,#desktop { height:100%; margin:0; }
+body {
+  color:var(--text);
+}
+
+/* Background: gradient by default. To use an image,
+   uncomment the image line below and provide your file (my-wallpaper.jpg).
+*/
+.wallpaper {
+  position:fixed; inset:0; z-index:-2;
+  background: linear-gradient(180deg, #0a0f16 0%, #071019 60%);
+  background-attachment: fixed;
+  /* To use an image later: uncomment and comment gradient
+  background: url('my-wallpaper.jpg') center/cover no-repeat;
+  */
+}
+
+/* subtle noise/overlay */
+.desktop {
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  padding:18px;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 2%),
+    radial-gradient(circle at 80% 40%, rgba(255,255,255,0.01), transparent 2%);
+}
+
+/* Dock / controls */
+#dock {
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:rgba(15,23,34,0.45);
+  padding:10px 14px;
+  border-radius:10px;
+  backdrop-filter: blur(6px);
+  z-index:50;
+}
+#dock button { background:transparent; color:var(--text); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:6px; cursor:pointer; }
+.hint { font-size:12px; opacity:0.9; margin-left:6px; }
+
+/* Icon style */
+.icon {
+  position:absolute;
+  width:var(--icon-size);
+  text-align:center;
+  cursor:grab;
+  touch-action: none; /* required for pointer events dragging */
+  transform: translate3d(0,0,0);
+  z-index:5;
+}
+.icon:active { cursor:grabbing; }
+.icon .thumb {
+  width:64px;
+  height:64px;
+  margin:0 auto;
+  border-radius:12px;
+  background:rgba(255,255,255,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.5);
+}
+.icon svg { width:48px; height:48px; display:block; }
+.icon .label {
+  margin-top:8px;
+  font-size:12px;
+  color:var(--text);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Window style */
+.window {
+  --shadow: 0 18px 40px rgba(2,6,23,0.6);
+  position:absolute;
+  width:min(900px, 86%);
+  height:min(640px, 76%);
+  left:calc(50% - 450px);
+  top:calc(50% - 320px);
+  background:var(--win-bg);
+  color:#0b1220;
+  border-radius:10px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  touch-action: none;
+  border:1px solid rgba(2,6,23,0.06);
+}
+.titlebar {
+  height:var(--titlebar-height);
+  background:linear-gradient(180deg,#f6f7f9,#eef2f6);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 12px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  cursor:grab;
+}
+.title { font-weight:700; font-size:13px; color:#12202b; }
+.win-controls { margin-left:auto; display:flex; gap:6px; align-items:center; }
+.win-btn { width:36px; height:26px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background:transparent; border: none; cursor:pointer; font-weight:700; color:#111827; }
+.content {
+  padding:14px;
+  flex:1;
+  overflow:auto;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+}
+
+/* Minimized state (we hide content, reduce to titlebar) */
+.window.minimized {
+  height: auto;
+  width: 260px;
+  border-radius:8px;
+}
+.window.minimized .content { display:none; }
+.window.minimized .resize-handle { display:none; }
+
+/* Resize handle */
+.resize-handle {
+  width:18px;
+  height:18px;
+  position:absolute;
+  right:6px;
+  bottom:6px;
+  cursor:se-resize;
+  opacity:0.6;
+  border-radius:4px;
+  background:linear-gradient(135deg,#e6eef6,#dfe9f3);
+}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .icon { width:64px; }
+  .icon .thumb { width:52px; height:52px; border-radius:10px;}
+  .window { left:5%; width:90%; height:70%; top:12%; border-radius:8px; }
+  .window.minimized { width:180px; }
+}
+
+/* small focus outline for accessibility */
+.icon:focus { outline:2px solid rgba(99,102,241,0.6); outline-offset:4px; border-radius:8px; }
+.titlebar:focus { outline:2px solid rgba(99,102,241,0.6); outline-offset:2px; }
+
+/* small utility */
+.hidden { display:none !important; }
